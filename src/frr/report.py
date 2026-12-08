@@ -83,14 +83,16 @@ def render_summary(
     return "\n".join(lines)
 
 
-def render_markdown(path: Path, scores: list[ScoreRow], evidence: list[EvidenceItem]) -> None:
+def render_markdown(path: Path, scores: list[ScoreRow], evidence: list[EvidenceItem],
+                    *, cutoff: str | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     evidence_by_id = {item.evidence_id: item for item in evidence}
     lines = [
         f"# FabRiskRADAR substrate-osat report - {scores[0].as_of[:7]}",
         "",
         "Ranked 90-day disruption view for ABF substrate and advanced-packaging OSAT nodes.",
-        "Scores are fixture-backed in v0.1 and require three public evidence items per node.",
+        (f"Evidence cutoff {cutoff}. Each node has at least three public evidence items."
+         if cutoff else "Scores are fixture-backed in v0.1 and require three public evidence items per node."),
         "",
         "## ranked nodes",
         "",

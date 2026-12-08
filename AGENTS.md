@@ -8,7 +8,7 @@ recognizes the shape.
 ## What this repo is
 
 A dated screen, designed to repeat monthly. No scheduled job runs it;
-one screen (2026-06) is committed. The artifact is the checked-in
+the June 30 and December 8 screens are committed. The artifact is the checked-in
 report under `reports/YYYY-MM-<slice>.md` plus the underlying score
 JSONL. The first slice is substrate plus advanced-packaging OSAT. The
 graph itself lives in `chip-supply-chain-map`; this repo imports an

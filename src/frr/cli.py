@@ -8,7 +8,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from .evidence import evidence_by_node, load_evidence
+from .evidence import evidence_by_node, load_batch
 from .graph import load_graph, select_slice
 from .report import render_markdown, render_summary, write_jsonl
 from .scoring import score_nodes
@@ -35,14 +35,16 @@ def build_report(month: str, slice_name: str) -> tuple[Path, Path]:
             f"no evidence file for month {month} slice {slice_name} "
             f"(expected {evidence_csv.relative_to(ROOT).as_posix()})"
         )
-    evidence = load_evidence(evidence_csv)
-    scores = score_nodes(nodes, evidence_by_node(evidence), screen_as_of(month))
+    evidence, cutoff = load_batch(evidence_csv)
+    if cutoff and cutoff[:7] != month:
+        raise ValueError(f"{evidence_csv.name}: screen date {cutoff} is outside {month}")
+    scores = score_nodes(nodes, evidence_by_node(evidence), cutoff or screen_as_of(month))
     score_path = ROOT / "data" / "scores" / slice_name / f"{month}.jsonl"
     evidence_path = ROOT / "data" / "evidence" / f"{month}-{slice_name}.jsonl"
     report_path = ROOT / "reports" / f"{month}-{slice_name}.md"
     write_jsonl(score_path, [row.to_dict() for row in scores])
     write_jsonl(evidence_path, [item.to_dict() for item in evidence])
-    render_markdown(report_path, scores, evidence)
+    render_markdown(report_path, scores, evidence, cutoff=cutoff)
     validate_traceability(score_path, evidence_path)
     return score_path, report_path
 
@@ -57,10 +59,16 @@ def validate_reports() -> None:
 
 def show_summary(
     slice_name: str = "substrate-osat",
-    month: str = "2026-06",
+    month: str | None = None,
     evaluated_on: date | None = None,
 ) -> str:
-    score_path = ROOT / "data" / "scores" / slice_name / f"{month}.jsonl"
+    directory = ROOT / "data" / "scores" / slice_name
+    if month is None:
+        snapshots = sorted(directory.glob("????-??.jsonl"))
+        if not snapshots:
+            raise FileNotFoundError(f"no committed screen for {slice_name}")
+        month = snapshots[-1].stem
+    score_path = directory / f"{month}.jsonl"
     evidence_path = ROOT / "data" / "evidence" / f"{month}-{slice_name}.jsonl"
     if not score_path.exists():
         raise FileNotFoundError(
@@ -92,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("validate")
     show = sub.add_parser("show", help="print the committed ranked disruption screen")
     show.add_argument("--slice", default="substrate-osat")
-    show.add_argument("--month", default="2026-06")
+    show.add_argument("--month", help="committed YYYY-MM screen (default: latest)")
     show.add_argument(
         "--evaluated-on",
         type=_iso_date,

@@ -39,7 +39,7 @@ def test_elapsed_screen_is_labeled_in_readable_output():
 
 
 def test_show_reports_a_rubric_score_not_a_percent_chance():
-    result = _show("--evaluated-on", "2026-10-19")
+    result = _show("--month", "2026-06", "--evaluated-on", "2026-10-19")
     assert result.returncode == 0, result.stderr
     assert "  rank  score  band   node" in result.stdout
     assert (
@@ -74,9 +74,16 @@ def _show(*args):
     ],
 )
 def test_show_pins_evaluation_date(evaluated_on, expected):
-    result = _show("--evaluated-on", evaluated_on)
+    result = _show("--month", "2026-06", "--evaluated-on", evaluated_on)
     assert result.returncode == 0, result.stderr
     assert expected in result.stdout
+
+
+def test_latest_screen_uses_its_actual_review_date():
+    result = _show("--evaluated-on", "2026-12-08")
+    assert result.returncode == 0, result.stderr
+    assert "as of 2026-12-08" in result.stdout
+    assert "0/3 row(s) historical" in result.stdout
 
 
 @pytest.mark.parametrize("value", ["2026-13-01", "20261019", "2026-W43-1", "2026-6-30"])
