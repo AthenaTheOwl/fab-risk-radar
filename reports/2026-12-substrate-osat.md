@@ -23,7 +23,7 @@ Evidence cutoff 2026-12-08. Each node has at least three public evidence items.
 - evidence:
   - filing: Unimicron reported Q3 group substrate sales up 26% on Q2 and 69% year over year in its October earnings deck. Neither figure measures Taoyuan output. (https://cdn.financialreports.eu/financialreports/media/filings/52270/2026/RNS/52270_rns_2026-11-11_827a3b3f-2f2d-4502-b1fa-6d3ea0dbf30d.pdf)
   - news: On October 21 NVIDIA described the reservation at Unimicron’s KF site and a projected Q2 2027 start for added capacity. That message contains no Taoyuan allocation. (https://nvidianews.nvidia.com/news/nvidia-and-supply-chain-partners-expand-capacity-to-accelerate-ai-infrastructure-buildout)
-  - manual: On September 8 at 05:00, Unimicron finance director Victor Hsu distinguished the existing Yangmei plant from Yangmei Plant 2, which he scheduled for 2028. He identified long-term agreements across several plants without giving a near-term site allocation. (https://www.alphamemo.ai/en/free-transcripts/16441190-6e69-482a-afc1-c342364940eb)
+  - manual: On September 8, Unimicron finance director Victor Hsu distinguished the existing Yangmei plant from Yangmei Plant 2, which he scheduled for 2028. He identified long-term agreements across several plants without giving a near-term site allocation. (https://www.alphamemo.ai/en/free-transcripts/16441190-6e69-482a-afc1-c342364940eb)
 
 ### 3. ASE Kaohsiung advanced packaging (Taiwan)
 
