@@ -1,4 +1,4 @@
-# tasks — 0002-design
+# tasks: 0002-design
 
 - [x] Add fixture graph and evidence rows.
 - [x] Add deterministic scoring code.

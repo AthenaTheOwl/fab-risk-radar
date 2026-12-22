@@ -1,4 +1,4 @@
-# First PR — fab-risk-radar
+# First PR: fab-risk-radar
 
 The literal first PR after the scaffold. Narrow scope: import the
 graph, declare the schemas, and stand up the validation gate.
@@ -15,27 +15,27 @@ that enforces them.
 
 ## Files added
 
-- `pyproject.toml` — deps: `networkx`, `polars`, `pyarrow`,
+- `pyproject.toml`: deps: `networkx`, `polars`, `pyarrow`,
   `pydantic`, `jsonschema`, `jinja2`, `pytest`, `ruff`.
 - `src/frr/__init__.py`
 - `src/frr/graph/__init__.py`
-- `src/frr/graph/import_chip_map.py` — reads
+- `src/frr/graph/import_chip_map.py`: reads
   `data/chip_graph_export.json`, returns a `networkx.MultiDiGraph`
   with typed node attributes (`tier`, `node_kind`, `region`,
   `aliases`) and typed edges (`flow_kind`, `share`).
-- `schemas/disruption-score.schema.json` — v0 score row shape:
+- `schemas/disruption-score.schema.json`: v0 score row shape:
   `node_id`, `slice`, `as_of`, `horizon_days`,
   `disruption_probability`, `evidence_ids`.
-- `schemas/evidence-item.schema.json` — `evidence_id`, `node_id`,
+- `schemas/evidence-item.schema.json`: `evidence_id`, `node_id`,
   `source_kind`, `source_url`, `extracted_on`, `claim`.
-- `tests/fixtures/chip_graph_export_small.json` — twenty nodes,
+- `tests/fixtures/chip_graph_export_small.json`: twenty nodes,
   twenty-five edges, hand-curated. The schema mirrors a real export
   but the entities are obviously synthetic.
-- `tests/test_import_chip_map.py` — asserts every node has the
+- `tests/test_import_chip_map.py`: asserts every node has the
   required attributes and every edge has a `flow_kind`.
-- `tests/test_schemas_self.py` — validates each schema against
+- `tests/test_schemas_self.py`: validates each schema against
   JSON Schema 2020-12.
-- `scripts/validate_schemas.py` — walks `schemas/` plus any
+- `scripts/validate_schemas.py`: walks `schemas/` plus any
   `data/scores/**/*.parquet` and exits 1 on any mismatch.
 
 ## Files not in this PR

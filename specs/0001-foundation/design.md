@@ -1,4 +1,4 @@
-# Design — 0001-foundation (fab-risk-radar)
+# Design: 0001-foundation (fab-risk-radar)
 
 ## Shape
 
@@ -11,7 +11,7 @@ produces the markdown report and a PDF.
 
 ### Graph (`src/graph/`)
 
-- `import_chip_map.py` — reads
+- `import_chip_map.py`: reads
   `data/chip_graph_export.json` produced by `chip-supply-chain-map`
   and converts it into a typed in-memory graph
   (`networkx.MultiDiGraph` plus typed node attributes). Nodes carry
@@ -20,33 +20,33 @@ produces the markdown report and a PDF.
 
 ### Evidence (`src/evidence/`)
 
-- `substrate_ingest.py` — reads substrate-side filings, news, and
+- `substrate_ingest.py`: reads substrate-side filings, news, and
   trade-data exports under `data/raw/substrate/`. Emits
   `EvidenceItem` rows attached to substrate-related node IDs.
-- `osat_ingest.py` — same shape for OSAT-side sources.
-- `base.py` — declares the `EvidenceItem` model and the
+- `osat_ingest.py`: same shape for OSAT-side sources.
+- `base.py`: declares the `EvidenceItem` model and the
   `IngestAdapter` protocol.
 
 ### Scoring (`src/scoring/`)
 
-- `disruption_probability.py` — pure function:
+- `disruption_probability.py`: pure function:
   `disruption_probability(node, evidence_items, horizon_days)
   -> float`. v0 uses a documented weighted-rubric model. The rubric
   is owned by `DEC-FRR-001-evidence-rubric.md`.
-- `slice.py` — selects the substrate-plus-OSAT subgraph from the
+- `slice.py`: selects the substrate-plus-OSAT subgraph from the
   imported graph.
 
 ### Render (`src/render/`)
 
-- `report.py` — emits `reports/YYYY-MM-<slice>.md` from the scored
+- `report.py`: emits `reports/YYYY-MM-<slice>.md` from the scored
   parquet via a Jinja template at
   `src/render/templates/monthly_slice.md.j2`.
-- `pdf.py` — wraps the markdown with a pandoc invocation; emits
+- `pdf.py`: wraps the markdown with a pandoc invocation; emits
   `reports/YYYY-MM-<slice>.pdf`.
 
 ### Eval (`eval/`)
 
-- `score_calibration.py` — replays the scorer against the 2024-2025
+- `score_calibration.py`: replays the scorer against the 2024-2025
   cohort; prints Brier score and the flat-base-rate baseline.
 
 ## Data flow

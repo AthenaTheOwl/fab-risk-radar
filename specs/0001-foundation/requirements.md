@@ -1,4 +1,4 @@
-# Requirements — 0001-foundation (fab-risk-radar)
+# Requirements: 0001-foundation (fab-risk-radar)
 
 Brand prefix: `FRR`.
 

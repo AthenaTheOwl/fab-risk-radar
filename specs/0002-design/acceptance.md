@@ -1,4 +1,4 @@
-# acceptance — 0002-design
+# acceptance: 0002-design
 
 The v0.1 increment is accepted when:
 
