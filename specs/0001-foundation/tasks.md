@@ -1,8 +1,8 @@
-# Tasks — 0001-foundation (fab-risk-radar)
+# Tasks: 0001-foundation (fab-risk-radar)
 
 Ordered for the first two to three PRs after this scaffold lands.
 
-## PR 1 — graph import plus schema
+## PR 1: graph import plus schema
 
 - [ ] Add `pyproject.toml` with `networkx`, `polars`, `pyarrow`, `pydantic`, `jsonschema`, `jinja2`, `pytest`, `ruff`.
 - [ ] Add `schemas/disruption-score.schema.json`.
@@ -12,7 +12,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `tests/test_import_chip_map.py`.
 - [ ] Add `scripts/validate_schemas.py`.
 
-## PR 2 — substrate + OSAT evidence plus scoring
+## PR 2: substrate + OSAT evidence plus scoring
 
 - [ ] Add `src/frr/evidence/base.py` declaring `EvidenceItem` and the `IngestAdapter` protocol.
 - [ ] Add `src/frr/evidence/substrate_ingest.py`.
@@ -22,7 +22,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `decisions/DEC-FRR-001-evidence-rubric.md`.
 - [ ] Add `tests/test_disruption_probability.py` with boundary cases.
 
-## PR 3 — first report plus calibration
+## PR 3: first report plus calibration
 
 - [ ] Add `src/frr/render/report.py` plus the Jinja template.
 - [ ] Add `src/frr/render/pdf.py`.

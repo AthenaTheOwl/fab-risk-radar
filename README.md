@@ -46,11 +46,11 @@ branch `main`, main file `streamlit_app.py`.
 
 The node set under all of these is one graph; fab-risk-radar scores the risk on it.
 
-- [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map) — the
+- [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map): the
   underlying graph this repo consumes as an export.
-- [wafer-to-watt](https://github.com/AthenaTheOwl/wafer-to-watt) — cross-references
+- [wafer-to-watt](https://github.com/AthenaTheOwl/wafer-to-watt): cross-references
   accelerator commitments against the same nodes.
-- [multitier-psi](https://github.com/AthenaTheOwl/multitier-psi) — runs sealed
+- [multitier-psi](https://github.com/AthenaTheOwl/multitier-psi): runs sealed
   cross-OEM intersection queries over the same graph schema.
 
 ## Layout

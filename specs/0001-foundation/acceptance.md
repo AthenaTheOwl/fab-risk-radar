@@ -1,4 +1,4 @@
-# Acceptance — 0001-foundation (fab-risk-radar)
+# Acceptance: 0001-foundation (fab-risk-radar)
 
 v0 is done when the following commands all succeed on a clean clone.
 

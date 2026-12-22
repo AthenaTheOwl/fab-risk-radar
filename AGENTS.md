@@ -1,4 +1,4 @@
-# AGENTS.md — fab-risk-radar
+# AGENTS.md: fab-risk-radar
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in
 this repo. Conventions match the AthenaTheOwl portfolio so an agent
@@ -39,7 +39,7 @@ Will land in spec `0002-substrate-osat`. The intended chain:
 
 - Live dashboard. Screens are dated batch runs; the Streamlit view
   reads the committed ones.
-- Tier-1 coverage — Resilinc and Everstream already do that well.
+- Tier-1 coverage: Resilinc and Everstream already do that well.
   This repo lives below tier-1.
 - Channel checks under NDA. Public sources only.
 - Forecasts beyond 90 days from the report's `as_of` date.
